@@ -21,9 +21,27 @@ while True:
         else:
             print("Titre vide interdit.")
 
-    elif choix == "2":
-        if len(taches) == 0:
-            print("Aucune tâche.")
+
+def supprimer_tache():
+    afficher_taches()
+
+    if len(taches) == 0:
+        return
+
+    try:
+        numero = int(input("Numéro de la tâche à supprimer : "))
+
+        if numero < 1 or numero > len(taches):
+            print("Erreur : numéro de tâche inexistant.")
+            return
+
+        confirmation = input(
+            "Confirmer la suppression ? (oui/non) : "
+                ).strip().lower()
+
+        if confirmation in ("oui", "o"):
+            taches.pop(numero - 1)
+            print("Tâche supprimée avec succès.")
         else:
             for i, t in enumerate(taches):
                 etat = "Terminée" if t["terminee"] else "À faire"
