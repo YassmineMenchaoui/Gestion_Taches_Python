@@ -86,9 +86,9 @@ def supprimer_tache():
 
         confirmation = input(
             "Confirmer la suppression ? (oui/non) : "
-        ).lower()
+        ).strip().lower()
 
-        if confirmation == "oui":
+        if confirmation in ("oui", "o"):
             taches.pop(numero - 1)
             print("Tâche supprimée avec succès.")
         else:
